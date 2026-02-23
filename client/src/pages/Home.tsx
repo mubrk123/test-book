@@ -81,9 +81,9 @@ export default function Home() {
             ))}
           </div>
         ) : sets?.length === 0 ? (
-          <div className="text-center py-10 bg-card rounded-2xl border border-dashed border-border">
-            <p className="text-muted-foreground text-sm">No practice sets yet.</p>
-            <Link href="/upload" className="text-primary font-medium text-sm mt-2 inline-block">Upload a PDF to start</Link>
+          <div className="text-center py-10 bg-card rounded-2xl border border-border">
+            <p className="text-muted-foreground text-sm font-medium">No question banks yet.</p>
+            <p className="text-muted-foreground text-xs mt-1">Our team is uploading new resources.</p>
           </div>
         ) : (
           <div className="space-y-4 pb-6">

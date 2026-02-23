@@ -1,4 +1,4 @@
-import { pgTable, serial, text, varchar, integer, jsonb, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, varchar, integer, jsonb, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { sql } from "drizzle-orm";

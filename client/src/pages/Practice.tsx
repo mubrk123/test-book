@@ -16,7 +16,7 @@ export default function Practice() {
 
       {/* Tags */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-4 -mx-6 px-6 mb-2">
-        {['All', 'UPSC', 'JEE', 'NEET', 'SSC'].map((tag, i) => (
+        {['All', 'UPSC', 'JEE', 'NEET', 'SSC', 'BOARDS'].map((tag, i) => (
           <button 
             key={tag}
             className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-colors ${

@@ -56,68 +56,75 @@ export async function registerRoutes(
     }
   });
 
-  // Mock PDF Upload endpoint
+  // PDF processing is now handled via background ingestion/RAG
   app.post(api.processPdf.upload.path, async (req, res) => {
-    // In a real app, parse multipart/form-data and send the PDF to OpenAI to extract text and generate JSON questions.
-    // For MVP, we mock the AI extraction process and create a dummy practice set with questions.
-    
-    try {
-      const set = await storage.createPracticeSet({
-        title: "Extracted Mock PYQ",
-        examType: "UPSC",
-        description: "Extracted automatically from uploaded PDF",
-      });
-
-      // Mock questions
-      await storage.createQuestion({
-        practiceSetId: set.id,
-        text: "What is the capital of India?",
-        options: ["Mumbai", "New Delhi", "Chennai", "Kolkata"],
-        correctOptionIndex: 1,
-        solution: "New Delhi is the capital of India. It was inaugurated in 1931.",
-        topic: "Geography",
-        chapter: "Indian States and Capitals"
-      });
-
-      await storage.createQuestion({
-        practiceSetId: set.id,
-        text: "Which article of the Indian Constitution deals with the Right to Equality?",
-        options: ["Article 14-18", "Article 19-22", "Article 23-24", "Article 25-28"],
-        correctOptionIndex: 0,
-        solution: "Articles 14 to 18 of the Indian Constitution guarantee the right to equality to every citizen.",
-        topic: "Polity",
-        chapter: "Fundamental Rights"
-      });
-
-      res.json({ message: "PDF processed successfully", practiceSetId: set.id });
-    } catch (err) {
-      console.error(err);
-      res.status(500).json({ message: "Failed to process PDF" });
-    }
+    res.status(501).json({ message: "PDF ingestion is now handled via backend administrative pipelines." });
   });
 
   // Seed data
   async function seed() {
     const sets = await storage.getPracticeSets();
     if (sets.length === 0) {
-      const set1 = await storage.createPracticeSet({ title: "UPSC Prelims 2023 Mock", examType: "UPSC", description: "General Studies Paper 1 Mock Questions" });
-      await storage.createQuestion({
-        practiceSetId: set1.id,
-        text: "Consider the following statements regarding the 'Reserve Bank of India (RBI)':\\n1. It is a statutory body.\\n2. It manages the public debt of the Central Government only.",
-        options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
-        correctOptionIndex: 0,
-        solution: "RBI is a statutory body established under RBI Act 1934. It manages public debt for both Central and State governments.",
-        topic: "Economy",
-        chapter: "Banking and Finance"
+      // UPSC
+      const set1 = await storage.createPracticeSet({ 
+        title: "UPSC Prelims 2023 - Polity", 
+        examType: "UPSC", 
+        subject: "Indian Polity",
+        description: "Comprehensive question bank for Indian Polity and Governance.",
+        isPremium: false
       });
       await storage.createQuestion({
         practiceSetId: set1.id,
-        text: "The term 'Goldilocks Zone' is often seen in the news in the context of:",
-        options: ["Limits of habitable zone above the earth's surface", "Regions inside the earth where shale gas is available", "Search for the Earth-like planets in outer space", "Search for meteorites containing precious metals"],
-        correctOptionIndex: 2,
-        solution: "The Goldilocks zone refers to the habitable zone around a star where the temperature is just right - not too hot and not too cold - for liquid water to exist on a planet.",
-        topic: "Science & Technology",
-        chapter: "Space"
+        text: "Which of the following statements best describes the term 'Social Cost of Carbon'?",
+        options: [
+          "It is a measure, in monetary value, of the long-term damage done by a tonne of CO2 emissions in a given year.",
+          "It is the requirement of fossil fuels for a country to provide goods and services to its citizens.",
+          "It is the efforts put in by a climate refugee to adapt to live in a new place.",
+          "It is the contribution of an individual person to the carbon footprint on the planet Earth."
+        ],
+        correctOptionIndex: 0,
+        solution: "The social cost of carbon (SCC) is an estimate, in dollars, of the economic damages that would result from emitting one additional ton of greenhouse gases into the atmosphere.",
+        topic: "Environment",
+        chapter: "Climate Change",
+        difficulty: "hard"
+      });
+
+      // JEE
+      const set2 = await storage.createPracticeSet({ 
+        title: "JEE Main - Physics: Mechanics", 
+        examType: "JEE", 
+        subject: "Physics",
+        description: "High-yield questions on Newton's Laws and Kinematics.",
+        isPremium: false
+      });
+      await storage.createQuestion({
+        practiceSetId: set2.id,
+        text: "A ball is thrown vertically upwards with a velocity of 20 m/s. How high will it go? (g = 10 m/s²)",
+        options: ["10m", "20m", "30m", "40m"],
+        correctOptionIndex: 1,
+        solution: "Using v² = u² + 2as. At max height v=0, 0 = 20² + 2(-10)s => 20s = 400 => s = 20m.",
+        topic: "Physics",
+        chapter: "Kinematics",
+        difficulty: "medium"
+      });
+
+      // NEET
+      const set3 = await storage.createPracticeSet({ 
+        title: "NEET - Biology: Genetics", 
+        examType: "NEET", 
+        subject: "Biology",
+        description: "Practice questions for Principles of Inheritance and Variation.",
+        isPremium: true
+      });
+      await storage.createQuestion({
+        practiceSetId: set3.id,
+        text: "The 'law of segregation' is also called:",
+        options: ["Law of purity of gametes", "Law of dominance", "Law of independent assortment", "Law of unit characters"],
+        correctOptionIndex: 0,
+        solution: "The law of segregation states that allele pairs separate during gamete formation, ensuring each gamete receives only one allele. It's often called the law of purity of gametes.",
+        topic: "Biology",
+        chapter: "Genetics",
+        difficulty: "easy"
       });
     }
   }
