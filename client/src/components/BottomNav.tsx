@@ -8,7 +8,6 @@ export function BottomNav() {
   const navItems = [
     { path: "/", icon: Home, label: "Home" },
     { path: "/practice", icon: BookOpen, label: "Practice" },
-    { path: "/upload", icon: PlusCircle, label: "Upload" },
     { path: "/profile", icon: User, label: "Profile" },
   ];
 

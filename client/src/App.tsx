@@ -19,7 +19,6 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/practice" component={Practice} />
-        <Route path="/upload" component={Upload} />
         <Route path="/quiz/:id" component={Quiz} />
         <Route path="/profile" component={Profile} />
         {/* Fallback to 404 */}

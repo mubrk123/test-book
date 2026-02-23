@@ -7,7 +7,9 @@ export const practiceSets = pgTable("practice_sets", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
   examType: varchar("exam_type", { length: 50 }).notNull(),
+  subject: varchar("subject", { length: 100 }),
   description: text("description"),
+  isPremium: boolean("is_premium").default(false).notNull(),
   createdAt: timestamp("created_at").default(sql`CURRENT_TIMESTAMP`).notNull(),
 });
 
@@ -20,6 +22,7 @@ export const questions = pgTable("questions", {
   solution: text("solution").notNull(),
   topic: varchar("topic", { length: 100 }),
   chapter: varchar("chapter", { length: 100 }),
+  difficulty: varchar("difficulty", { length: 20 }).default("medium"),
 });
 
 export const insertPracticeSetSchema = createInsertSchema(practiceSets).omit({ id: true, createdAt: true });
